@@ -1,0 +1,285 @@
+/* === CSS Reset & Basic Styles === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Ganti jika kamu impor font lain */
+    line-height: 1.6;
+    color: #333; /* Warna teks utama */
+    background-color: #f4f4f4; /* Latar belakang halaman */
+}
+
+a {
+    text-decoration: none;
+    color: #007bff; /* Warna tautan default (biru) */
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1000px; /* Lebar konten utama */
+    margin: 0 auto; /* Memusatkan container */
+    padding: 0 20px; /* Padding samping agar tidak terlalu mepet */
+}
+
+/* === Header === */
+.main-header {
+    background-color: #fff; /* Latar belakang header */
+    padding: 20px 0;
+    border-bottom: 1px solid #eee; /* Garis bawah tipis */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sedikit bayangan */
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between; /* Logo di kiri, nav di kanan */
+    align-items: center;
+}
+
+.main-header .logo {
+    font-size: 1.8em;
+    font-weight: 700; /* Tebal */
+    color: #222; /* Warna logo */
+}
+
+.main-nav ul {
+    display: flex; /* Item navigasi sejajar */
+}
+
+.main-nav ul li {
+    margin-left: 25px; /* Jarak antar item nav */
+}
+
+.main-nav ul li a {
+    color: #555; /* Warna teks nav */
+    font-weight: 400;
+    transition: color 0.3s ease; /* Transisi halus saat hover */
+}
+
+.main-nav ul li a:hover {
+    color: #007bff; /* Warna saat hover */
+}
+
+/* === Hero Section === */
+.hero-section {
+    background-color: #fff;
+    padding: 80px 0; /* Padding atas bawah */
+    text-align: center; /* Teks di tengah */
+    min-height: 80vh; /* Tinggi minimal */
+    display: flex; /* Menggunakan flexbox untuk memusatkan konten vertikal */
+    align-items: center; /* Memusatkan secara vertikal */
+}
+
+.hero-section .container {
+    /* Jika menggunakan flexbox pada .hero-section, container juga bisa jadi flex item */
+    display: flex;
+    flex-direction: column; /* Item menumpuk vertikal */
+    align-items: center; /* Memusatkan item secara horizontal */
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* Membuat gambar melingkar */
+    object-fit: cover; /* Memastikan gambar mengisi lingkaran dengan baik */
+    border: 4px solid #007bff; /* Border dengan warna aksen */
+    margin-bottom: 30px;
+}
+
+.hero-section h1 {
+    font-size: 3.2em; /* Ukuran judul besar */
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.hero-section .tagline {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 700px; /* Lebar maksimum paragraf */
+}
+
+.btn {
+    display: inline-block;
+    background-color: #007bff; /* Warna tombol */
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 8px; /* Sudut tombol membulat */
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #0056b3; /* Warna tombol saat hover */
+}
+
+/* === About Section === */
+.about-section {
+    background-color: #f9f9f9; /* Latar belakang bagian about */
+    padding: 80px 0;
+    text-align: center; /* Atau 'left' jika ingin paragraf rata kiri */
+}
+
+.about-section h2, .skills-section h2, .contact-section h2 {
+    font-size: 2.5em;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block; /* Agar bisa diberi garis bawah kustom */
+}
+
+/* Garis bawah sederhana untuk judul */
+.about-section h2::after, .skills-section h2::after, .contact-section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #007bff;
+    margin: 10px auto 0; /* Di bawah judul, terpusat */
+}
+
+
+.about-section p {
+    font-size: 1.1em;
+    color: #444;
+    margin-bottom: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* === Skills Section === */
+.skills-section {
+    background-color: #fff;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 3 kolom di desktop, adaptif */
+    gap: 30px; /* Jarak antar kartu skill */
+    margin-top: 50px;
+}
+
+.skill-card {
+    background-color: #fcfcfc;
+    border: 1px solid #eee;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px); /* Efek naik saat hover */
+}
+
+.skill-card i {
+    font-size: 3em; /* Ukuran ikon skill (perlu ikon font atau SVG) */
+    color: #007bff;
+    margin-bottom: 20px;
+    /* Placeholder - nanti bisa ganti dengan ikon sebenarnya */
+    display: block;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    background-color: #e0f2ff;
+    border-radius: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: normal; /* Untuk menyembunyikan efek italic dari tag <i> */
+    font-weight: bold;
+    color: #007bff;
+}
+/* Contoh styling untuk placeholder ikon */
+.skill-card .icon-html::before { content: "<html>"; font-size: 0.5em; }
+.skill-card .icon-css::before { content: "<>"; font-size: 1em; } /* Perlu penyesuaian */
+.skill-card .icon-js::before { content: "JS"; font-size: 1em; }
+
+.skill-card h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    font-size: 1em;
+    color: #666;
+}
+
+/* === Contact Section === */
+.contact-section {
+    background-color: #f4f4f4;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.contact-section p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+.contact-section a {
+    font-weight: 600;
+}
+
+
+/* === Footer === */
+.main-footer {
+    background-color: #333;
+    color: #fff;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* === Responsiveness (Mobile View) === */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column; /* Header menumpuk di mobile */
+    }
+
+    .main-nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap; /* Jika terlalu banyak item, bisa wrap ke baris baru */
+        justify-content: center;
+    }
+
+    .main-nav ul li {
+        margin: 0 10px 10px; /* Atur jarak untuk mobile */
+    }
+
+    .hero-section {
+        padding: 60px 0;
+        min-height: auto; /* Hilangkan min-height untuk mobile */
+    }
+
+    .hero-section h1 {
+        font-size: 2.5em; /* Ukuran judul lebih kecil */
+    }
+
+    .hero-section .tagline {
+        font-size: 1em;
+    }
+
+    .about-section h2, .skills-section h2, .contact-section h2 {
+        font-size: 2em; /* Ukuran judul lebih kecil */
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr; /* Satu kolom di mobile */
+    }
+
+    .skill-card {
+        padding: 30px;
+    }
+}
